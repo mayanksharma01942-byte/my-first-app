@@ -1,1 +1,72 @@
 <h1>Hello World</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live USD to INR Converter</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #1e293b;
+      padding: 2rem;
+      border-radius: 12px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    button {
+      background: #3b82f6;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 16px;
+      font-size: 18px;
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>USD → INR Converter</h2>
+    <input type="number" id="usdInput" placeholder="Enter amount in USD" value="1" />
+    <button onclick="convertCurrency()">Convert Live</button>
+    <p id="result">Click convert to fetch live rate</p>
+  </div>
+
+  <script>
+    async function convertCurrency() {
+      const amount = document.getElementById("usdInput").value;
+      const resultText = document.getElementById("result");
+      resultText.innerText = "Fetching live rate...";
+
+    const response = await fetch("https://er-api.com" + "/v6/latest/USD");
+      const data = await response.json();
+      const inrRate = data.rates.INR;
+      const total = (amount * inrRate).toFixed(2);
+
+      resultText.innerText = `$${amount} USD = ₹${total} INR`;
+    }
+  </script>
+</body>
+</html>
